@@ -22,6 +22,9 @@ OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def main():
+    # Gate: the competition accepts 1-199 characters; refuse to emit an
+    # over-long line rather than ship an entry the grader rejects.
+    assert 1 <= len(LINE) <= 199, f"entry line is {len(LINE)} chars"
     # A plain fixed-string write: no rendering, no randomness, so every
     # run writes exactly the bytes stored in the repository.
     os.makedirs(OUTPUT_DIR, exist_ok=True)
